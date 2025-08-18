@@ -40,14 +40,14 @@ public class LoginActivity extends Activity {
             } else {
                 if (dbHelper.existeUsuario(emailInput)){
                     if (dbHelper.login(emailInput, passwordInput)) {
-                        startActivity(new Intent(LoginActivity.this, MainActivity.class).putExtra("email", emailInput).putExtra("password", passwordInput));
+                        startActivity(new Intent(LoginActivity.this, MainActivity.class).putExtra("email", emailInput));
                         finish();
                     } else {
                         password.setError("Invalid password");
                     }
                 }else {
                     dbHelper.createUser(emailInput, passwordInput);
-                    startActivity(new Intent(LoginActivity.this, MainActivity.class).putExtra("email", emailInput).putExtra("password", passwordInput));
+                    startActivity(new Intent(LoginActivity.this, MainActivity.class).putExtra("email", emailInput));
                     finish();
                 }
             }

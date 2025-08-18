@@ -24,7 +24,10 @@ public class ListaItemActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista_item);
         String email = getIntent().getStringExtra("email");
-
+        if (email == null || email.isEmpty()) {
+            Toast.makeText(this, "Erro: email não informado!", Toast.LENGTH_SHORT).show();
+            return;
+        }
         Button btnVoltar = findViewById(R.id.btnVoltar);
         listView = findViewById(R.id.listViewItens);
         controller = new ItemController(this);
@@ -39,16 +42,12 @@ public class ListaItemActivity extends Activity {
         });
 
         btnVoltar.setOnClickListener(v -> {
-            startActivity(new Intent(ListaItemActivity.this, MainActivity.class));
+            startActivity(new Intent(ListaItemActivity.this, MainActivity.class).putExtra("email", email));
         });
     }
 
 
     private void atualizarLista(String email) {
-        if (email == null || email.isEmpty()) {
-            Toast.makeText(this, "Erro: email não informado!", Toast.LENGTH_SHORT).show();
-            return;
-        }
         itens = controller.listar(email);
         titulos = new ArrayList<>();
         for (Item item : itens) {

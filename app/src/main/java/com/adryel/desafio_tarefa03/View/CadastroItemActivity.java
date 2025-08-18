@@ -68,7 +68,7 @@ public class CadastroItemActivity extends Activity {
         });
 
         btnVoltar.setOnClickListener(v -> {
-            startActivity(new Intent(CadastroItemActivity.this, MainActivity.class));
+            startActivity(new Intent(CadastroItemActivity.this, MainActivity.class).putExtra("email", email));
         });
     }
 
